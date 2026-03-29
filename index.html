@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0a1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RGB Lists" />
+  <title>RGB Lists</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0814;
+      --bg2:       #110d22;
+      --surface:   #18122e;
+      --surface2:  #211840;
+      --border:    rgba(255,255,255,.07);
+      --border-hi: rgba(255,255,255,.14);
+      --red:    #ff2d6b;
+      --green:  #00f5c4;
+      --blue:   #4d9fff;
+      --purple: #b060ff;
+      --yellow: #ffd600;
+      --text:   #e8e0ff;
+      --muted:  #7a6e9e;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Orbitron', monospace;
+      --font-body:    'Space Grotesk', system-ui, sans-serif;
+      --glow-r: 0 0 18px rgba(255,45,107,.45);
+      --glow-g: 0 0 18px rgba(0,245,196,.45);
+      --glow-b: 0 0 18px rgba(77,159,255,.45);
+      --glow-p: 0 0 18px rgba(176,96,255,.45);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 99px; opacity: .5; }
+
+    /* ── Animated RGB background ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(255,45,107,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(77,159,255,.16) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 60% 55%, rgba(176,96,255,.12) 0%, transparent 70%);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse {
+      0%   { opacity: .8; }
+      50%  { opacity: 1; }
+      100% { opacity: .75; }
+    }
+
+    /* ── Grid lines overlay ─── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    #app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      overflow-x: hidden;
+    }
+
+    /* ── RGB animated border keyframes ─── */
+    @keyframes rgbBorder {
+      0%   { border-color: var(--red);    box-shadow: var(--glow-r); }
+      33%  { border-color: var(--green);  box-shadow: var(--glow-g); }
+      66%  { border-color: var(--blue);   box-shadow: var(--glow-b); }
+      100% { border-color: var(--red);    box-shadow: var(--glow-r); }
+    }
+    @keyframes rgbText {
+      0%   { color: var(--red); }
+      25%  { color: var(--purple); }
+      50%  { color: var(--blue); }
+      75%  { color: var(--green); }
+      100% { color: var(--red); }
+    }
+    @keyframes rgbGlow {
+      0%   { text-shadow: 0 0 20px var(--red),   0 0 40px rgba(255,45,107,.3); }
+      33%  { text-shadow: 0 0 20px var(--green),  0 0 40px rgba(0,245,196,.3); }
+      66%  { text-shadow: 0 0 20px var(--blue),   0 0 40px rgba(77,159,255,.3); }
+      100% { text-shadow: 0 0 20px var(--red),   0 0 40px rgba(255,45,107,.3); }
+    }
+    @keyframes scanline {
+      0%   { background-position: 0 -100%; }
+      100% { background-position: 0 200%; }
+    }
+
+    /* ── Header ─── */
+    header {
+      position: relative; z-index: 10;
+      padding: 52px 24px 24px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px;
+    }
+    .header-logo {
+      font-family: var(--font-display);
+      font-size: 1.9rem; font-weight: 900;
+      letter-spacing: .08em;
+      animation: rgbText 4s linear infinite, rgbGlow 4s linear infinite;
+      line-height: 1;
+    }
+    .header-sub {
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted); margin-top: 6px; font-weight: 500;
+    }
+
+    /* ── Install button ─── */
+    #install-btn {
+      display: none; align-items: center; gap: 6px;
+      background: transparent;
+      border: 1.5px solid var(--purple);
+      color: var(--purple);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: var(--font-body); font-size: .8rem; font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--glow-p);
+      transition: all .2s;
+      white-space: nowrap;
+      letter-spacing: .04em;
+      animation: rgbBorder 4s linear infinite;
+    }
+    #install-btn.visible { display: flex; }
+    #install-btn:hover {
+      background: rgba(176,96,255,.12);
+      transform: translateY(-2px);
+    }
+
+    /* ── Main ─── */
+    main {
+      position: relative; z-index: 10;
+      flex: 1; padding: 0 16px 120px;
+    }
+
+    /* ── New list card ─── */
+    .new-list-card {
+      background: var(--surface);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 4px 4px 4px 18px;
+      margin-bottom: 28px;
+      display: flex; gap: 10px; align-items: center;
+      animation: rgbBorder 4s linear infinite;
+      position: relative;
+      overflow: hidden;
+    }
+    .new-list-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(255,45,107,.04), rgba(77,159,255,.04), rgba(176,96,255,.04));
+      pointer-events: none;
+    }
+    .new-list-card input {
+      flex: 1; border: none; outline: none;
+      font-family: var(--font-body); font-size: 1rem; color: var(--text);
+      background: transparent; letter-spacing: .01em;
+    }
+    .new-list-card input::placeholder { color: var(--muted); }
+    .btn-create {
+      background: linear-gradient(135deg, var(--red), var(--purple), var(--blue));
+      color: #fff; border: none; border-radius: var(--radius-md);
+      width: 44px; height: 44px; flex-shrink: 0;
+      font-size: 1.4rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 16px rgba(176,96,255,.4);
+      transition: transform .12s, box-shadow .2s;
+      background-size: 200%;
+      animation: gradShift 4s linear infinite;
+    }
+    @keyframes gradShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .btn-create:hover { transform: scale(1.08); box-shadow: 0 0 28px rgba(176,96,255,.6); }
+    .btn-create:active { transform: scale(.95); }
+
+    /* ── Section label ─── */
+    .section-label {
+      font-size: .65rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .2em;
+      margin-bottom: 12px; padding-left: 4px;
+    }
+
+    /* ── List cards ─── */
+    #lists-container { display: flex; flex-direction: column; gap: 12px; }
+
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      animation: slideIn .3s cubic-bezier(.34,1.4,.64,1);
+      transition: border-color .3s, box-shadow .3s;
+      position: relative;
+    }
+    .list-card:hover {
+      border-color: var(--border-hi);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    @keyframes slideIn {
+      from { opacity:0; transform: translateY(18px) scale(.97); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* Color accent left strip */
+    .list-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      border-radius: 99px 0 0 99px;
+    }
+    .list-card[data-color="r"]::before { background: var(--red);    box-shadow: var(--glow-r); }
+    .list-card[data-color="g"]::before { background: var(--green);  box-shadow: var(--glow-g); }
+    .list-card[data-color="b"]::before { background: var(--blue);   box-shadow: var(--glow-b); }
+    .list-card[data-color="p"]::before { background: var(--purple); box-shadow: var(--glow-p); }
+
+    .card-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px 14px 20px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .card-title-wrap { flex: 1; min-width: 0; }
+    .card-title-input {
+      width: 100%; border: none; outline: none; background: transparent;
+      font-family: var(--font-body); font-size: 1rem; font-weight: 600;
+      color: var(--text); cursor: text; letter-spacing: .01em;
+    }
+    .card-title-input:focus { color: #fff; }
+    .card-meta { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+    .card-chevron {
+      color: var(--muted); font-size: 1.1rem; flex-shrink: 0;
+      transition: transform .25s; line-height: 1;
+    }
+    .card-chevron.open { transform: rotate(90deg); }
+
+    /* Progress bar */
+    .progress-bar-wrap { height: 2px; background: var(--surface2); }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red), var(--purple), var(--blue), var(--green));
+      background-size: 300% 100%;
+      animation: gradShift 3s linear infinite;
+      border-radius: 99px;
+      transition: width .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Card body */
+    .card-body { overflow: hidden; max-height: 0; transition: max-height .35s cubic-bezier(.4,0,.2,1); }
+    .card-body.open { max-height: 1400px; }
+
+    .items-list { list-style: none; padding: 8px 16px 4px 20px; }
+    .item-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeItem .2s ease;
+    }
+    .item-row:last-child { border-bottom: none; }
+    @keyframes fadeItem {
+      from { opacity:0; transform: translateX(-6px); }
+      to   { opacity:1; transform: translateX(0); }
+    }
+
+    /* Custom checkbox */
+    .item-checkbox {
+      appearance: none; -webkit-appearance: none;
+      width: 20px; height: 20px; flex-shrink: 0;
+      border: 1.5px solid var(--muted);
+      border-radius: 5px; cursor: pointer;
+      transition: all .15s; position: relative;
+      background: var(--surface2);
+    }
+    .item-checkbox:checked {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border-color: transparent;
+      box-shadow: var(--glow-b);
+    }
+    .item-checkbox:checked::after {
+      content: '';
+      position: absolute; left: 5px; top: 2px;
+      width: 7px; height: 11px;
+      border: 2px solid #fff; border-top: none; border-left: none;
+      transform: rotate(45deg);
+    }
+
+    .item-label {
+      flex: 1; font-size: .88rem; color: var(--text);
+      transition: color .2s; word-break: break-word;
+    }
+    .item-label.done { text-decoration: line-through; color: var(--muted); }
+
+    .btn-delete-item {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: .9rem; padding: 2px 4px;
+      border-radius: 6px; line-height: 1;
+      transition: color .15s, background .15s;
+    }
+    .btn-delete-item:hover { color: var(--red); background: rgba(255,45,107,.1); }
+
+    /* Add item row */
+    .add-item-row { display: flex; gap: 8px; padding: 10px 16px 14px 20px; }
+    .add-item-input {
+      flex: 1; border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 14px;
+      font-family: var(--font-body); font-size: .86rem; color: var(--text);
+      background: var(--surface2); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .add-item-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 10px rgba(176,96,255,.2);
+    }
+    .add-item-input::placeholder { color: var(--muted); }
+    .btn-add-item {
+      background: var(--surface2); color: var(--green);
+      border: 1px solid rgba(0,245,196,.25);
+      border-radius: 999px; width: 34px; height: 34px;
+      font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s;
+      box-shadow: 0 0 10px rgba(0,245,196,.1);
+    }
+    .btn-add-item:hover {
+      background: rgba(0,245,196,.1);
+      box-shadow: 0 0 16px rgba(0,245,196,.3);
+      transform: scale(1.1);
+    }
+
+    .btn-delete-list {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); padding: 4px 6px;
+      border-radius: 7px; flex-shrink: 0;
+      transition: color .15s, background .15s;
+    }
+    .btn-delete-list:hover { color: var(--red); background: rgba(255,45,107,.1); }
+
+    /* ── Empty state ─── */
+    .empty-state { text-align: center; padding: 48px 20px; display: none; }
+    .empty-state.visible { display: block; }
+    .empty-icon {
+      font-size: 3rem; display: block; margin-bottom: 16px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .empty-state h3 {
+      font-family: var(--font-display); font-size: 1.1rem;
+      animation: rgbText 4s linear infinite;
+      margin-bottom: 8px; letter-spacing: .06em;
+    }
+    .empty-state p { font-size: .85rem; color: var(--muted); }
+
+    /* ── Scan line effect on hover ─── */
+    .list-card:hover::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(255,255,255,.03) 50%,
+        transparent 100%
+      );
+      background-size: 100% 8px;
+      animation: scanline 2s linear infinite;
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="header-logo">RGB LISTS</div>
+      <div class="header-sub">your neon organiser</div>
+    </div>
+    <button id="install-btn" title="Install app">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Install
+    </button>
+  </header>
+
+  <main>
+    <div class="new-list-card">
+      <input type="text" id="new-list-input" placeholder="New list name…" maxlength="60" autocomplete="off" />
+      <button class="btn-create" id="create-list-btn" title="Create list">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="section-label" id="lists-label">// MY LISTS</div>
+    <div class="empty-state" id="empty-state">
+      <span class="empty-icon">⚡</span>
+      <h3>NO LISTS YET</h3>
+      <p>Create your first list above to boot up</p>
+    </div>
+    <div id="lists-container"></div>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'rgb-lists-data';
+let lists = [];
+
+function load() {
+  try { lists = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch{ lists = []; }
+}
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(lists)); }
+function uid() { return Math.random().toString(36).slice(2,10); }
+
+const EMOJIS = ['⚡','🎮','🛒','🎯','💡','🔥','🚀','💎','🎵','📦','🧪','🌐','🖥️','🎲','⚙️'];
+const COLORS = ['r','g','b','p'];
+let colorIdx = 0;
+function nextColor() { return COLORS[colorIdx++ % COLORS.length]; }
+
+function render() {
+  const container = document.getElementById('lists-container');
+  const empty = document.getElementById('empty-state');
+  const label = document.getElementById('lists-label');
+  container.innerHTML = '';
+  empty.classList.toggle('visible', lists.length === 0);
+  label.style.display = lists.length === 0 ? 'none' : '';
+  lists.forEach(list => container.appendChild(buildCard(list)));
+}
+
+function buildCard(list) {
+  const card = document.createElement('div');
+  card.className = 'list-card';
+  card.dataset.id = list.id;
+  card.dataset.color = list.color || 'p';
+
+  const done  = list.items.filter(i => i.done).length;
+  const total = list.items.length;
+  const pct   = total ? Math.round(done / total * 100) : 0;
+  const isOpen = list.open !== false;
+
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="card-icon">${list.emoji}</div>
+      <div class="card-title-wrap">
+        <input class="card-title-input" value="${escHtml(list.title)}" placeholder="List name…" maxlength="60" />
+        <div class="card-meta">${total} item${total!==1?'s':''}${total?' · '+pct+'%':''}</div>
+      </div>
+      <button class="btn-delete-list" title="Delete list">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6m4-6v6"/><path d="M9 6V4h6v2"/>
+        </svg>
+      </button>
+      <div class="card-chevron ${isOpen?'open':''}">›</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" style="width:${pct}%"></div>
+    </div>
+    <div class="card-body ${isOpen?'open':''}">
+      <ul class="items-list">${list.items.map(item => itemHtml(item)).join('')}</ul>
+      <div class="add-item-row">
+        <input class="add-item-input" placeholder="Add item…" maxlength="120" autocomplete="off" />
+        <button class="btn-add-item" title="Add">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </div>`;
+
+  const header  = card.querySelector('.card-header');
+  const body    = card.querySelector('.card-body');
+  const chevron = card.querySelector('.card-chevron');
+  header.addEventListener('click', e => {
+    if(e.target.closest('.btn-delete-list,.card-title-input')) return;
+    list.open = !body.classList.contains('open');
+    body.classList.toggle('open');
+    chevron.classList.toggle('open');
+    save();
+  });
+
+  card.querySelector('.card-title-input').addEventListener('input', e => {
+    list.title = e.target.value; save();
+  });
+  card.querySelector('.btn-delete-list').addEventListener('click', e => {
+    e.stopPropagation();
+    if(list.items.length && !confirm(`Delete "${list.title}"?`)) return;
+    lists = lists.filter(l => l.id !== list.id);
+    save(); render();
+  });
+  card.querySelectorAll('.item-checkbox').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const item = list.items.find(i => i.id === cb.dataset.id);
+      if(item) { item.done = cb.checked; save(); render(); }
+    });
+  });
+  card.querySelectorAll('.btn-delete-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      list.items = list.items.filter(i => i.id !== btn.dataset.id);
+      save(); render();
+    });
+  });
+
+  const addInput = card.querySelector('.add-item-input');
+  const addBtn   = card.querySelector('.btn-add-item');
+  function addItem() {
+    const text = addInput.value.trim();
+    if(!text) return;
+    list.items.push({ id: uid(), text, done: false });
+    list.open = true;
+    save(); render();
+    setTimeout(() => {
+      const ni = document.querySelector(`[data-id="${list.id}"] .add-item-input`);
+      if(ni) ni.focus();
+    }, 50);
+  }
+  addBtn.addEventListener('click', addItem);
+  addInput.addEventListener('keydown', e => { if(e.key==='Enter') addItem(); });
+
+  return card;
+}
+
+function itemHtml(item) {
+  return `<li class="item-row">
+    <input class="item-checkbox" type="checkbox" data-id="${item.id}" ${item.done?'checked':''}>
+    <span class="item-label ${item.done?'done':''}">${escHtml(item.text)}</span>
+    <button class="btn-delete-item" data-id="${item.id}" title="Remove">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </li>`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+document.getElementById('create-list-btn').addEventListener('click', createList);
+document.getElementById('new-list-input').addEventListener('keydown', e => { if(e.key==='Enter') createList(); });
+
+function createList() {
+  const input = document.getElementById('new-list-input');
+  const title = input.value.trim() || 'New List';
+  lists.unshift({
+    id: uid(), title,
+    emoji: EMOJIS[Math.floor(Math.random()*EMOJIS.length)],
+    color: nextColor(),
+    items: [], open: true
+  });
+  input.value = '';
+  save(); render();
+  setTimeout(() => {
+    const fi = document.querySelector('.add-item-input');
+    if(fi) fi.focus();
+  }, 380);
+}
+
+let deferredPrompt = null;
+const installBtn = document.getElementById('install-btn');
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  installBtn.classList.add('visible');
+});
+installBtn.addEventListener('click', async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.classList.remove('visible');
+});
+window.addEventListener('appinstalled', () => installBtn.classList.remove('visible'));
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+load();
+if(lists.length === 0) {
+  lists = [
+    {
+      id: uid(), title: 'Gaming Gear', emoji: '🎮', color: 'r', open: true,
+      items: [
+        { id: uid(), text: 'Mechanical keyboard', done: false },
+        { id: uid(), text: 'RGB mouse pad', done: true },
+        { id: uid(), text: 'Headset stand', done: false },
+      ]
+    },
+    {
+      id: uid(), title: 'Dev Setup', emoji: '🖥️', color: 'b', open: false,
+      items: [
+        { id: uid(), text: 'Monitor arm', done: false },
+        { id: uid(), text: 'USB-C hub', done: true },
+      ]
+    }
+  ];
+  save();
+}
+render();
+</script>
+</body>
+</html>
